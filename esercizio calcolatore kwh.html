@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calcolatore Kwh</title> 
+    <style>
+
+         #calcolaKwh { font-weight: bold; color: blue; }
+         #risultato { font-weight: bold; color: aqua; }
+    </style>
+
+</body>
+</html>
+
+   <h2>CalcolatoreKwh</h2>
+   <input type="number" id="watt" placeholder="potenza in watt (es. 2000)">
+   <input type="number" id="ore" placeholder="ore d'uso giornaliere">
+   <button onclick="calcolaKwh()">calcola</button>
+
+   <p id="risultato">consumo: 0 kwh</p>
+
+   <script>
+        function calcolaKwh() {
+             var watt = document.getElementById('watt').value;
+             var ora = document.getElementById('ore').value;
+             var risultatoP = document.getElementById('risultato');
+
+             if (watt=== "" || ore ==="" || watt <= 0 || ore <= 0) {
+                risultatoP.innerHTML = "per favore, inserisci valori validi.";
+                return;
+           }
+
+           var kwh = (parseFloat(watt) * parseFloat(ore)) / 1000;
+
+           risultatoP.innerHTML = "consumo giornaliero: " + kwh.toFixed(2) + "kwh";
+
+        }
+
+
+
+
+
+
+
+   </script>
+
+
+
+
+
+
+
